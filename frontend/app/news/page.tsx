@@ -30,7 +30,7 @@ export default function NewsPage() {
     return (
         <div className="min-h-screen bg-white">
             {/* Hero Section */}
-            <section className="relative pt-32 pb-40 overflow-hidden">
+            <section className="relative pt-24 pb-40 overflow-hidden bg-secondary">
                 <div className="absolute inset-0 bg-secondary -z-10"></div>
                 <div className="absolute inset-0 gold-gradient-diagonal opacity-10 -z-10"></div>
 

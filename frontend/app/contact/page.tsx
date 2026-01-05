@@ -9,6 +9,8 @@ import {
     CheckCircleIcon
 } from "@heroicons/react/24/outline";
 
+import { api } from "@/lib/api";
+
 export default function ContactPage() {
     const [formData, setFormData] = useState({
         name: '',
@@ -19,15 +21,32 @@ export default function ContactPage() {
 
     const [submitted, setSubmitted] = useState(false);
     const [loading, setLoading] = useState(false);
+    const [error, setError] = useState('');
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setLoading(true);
-        // Simulate API call
-        await new Promise(resolve => setTimeout(resolve, 1500));
-        setLoading(false);
-        setSubmitted(true);
-        setFormData({ name: '', email: '', subject: 'General Inquiry', message: '' });
+        setError('');
+
+        try {
+            const { error: submitError } = await api.feedback.submit({
+                name: formData.name,
+                email: formData.email,
+                subject: formData.subject,
+                message: formData.message,
+                status: 'pending'
+            });
+
+            if (submitError) throw submitError;
+
+            setSubmitted(true);
+            setFormData({ name: '', email: '', subject: 'General Inquiry', message: '' });
+        } catch (err) {
+            console.error('Failed to submit feedback:', err);
+            setError('Failed to send message. Please try again.');
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (

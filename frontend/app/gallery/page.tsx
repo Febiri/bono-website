@@ -32,9 +32,9 @@ export default function GalleryPage() {
     return (
         <div className="min-h-screen bg-white">
             {/* Hero Section */}
-            <section className="relative pt-32 pb-20 overflow-hidden">
+            <section className="relative pt-24 pb-20 overflow-hidden bg-secondary text-center md:text-left">
                 <div className="absolute inset-0 bg-secondary -z-10"></div>
-                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&q=80')] opacity-5 mix-blend-overlay -z-10"></div>
+                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&q=80')] opacity-10 mix-blend-overlay -z-10 bg-cover bg-center"></div>
 
                 <div className="container-custom">
                     <div className="max-w-3xl">
@@ -42,7 +42,7 @@ export default function GalleryPage() {
                             Visual Chronicles
                         </div>
                         <h1 className="text-5xl md:text-7xl font-display text-white mb-8 tracking-tighter">
-                            A Portrait of <span className="text-primary italic">Prosperity</span>
+                            Municipal <span className="text-primary italic">Archive</span>
                         </h1>
                         <p className="text-xl text-white/70 leading-relaxed font-light">
                             Documenting the growth, culture, and natural beauty of the
@@ -73,7 +73,7 @@ export default function GalleryPage() {
             </section>
 
             {/* Gallery Grid */}
-            <section className="py-24">
+            <section className="pb-24 pt-8">
                 <div className="container-custom">
                     {loading ? (
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

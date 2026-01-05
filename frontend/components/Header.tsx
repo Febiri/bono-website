@@ -13,7 +13,6 @@ const navigation = [
     { name: 'Jobs', href: '/jobs' },
     { name: 'Events', href: '/events' },
     { name: 'Gallery', href: '/gallery' },
-    { name: 'Contact', href: '/contact' },
 ];
 
 export default function Header() {

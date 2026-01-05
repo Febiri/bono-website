@@ -59,7 +59,7 @@ export default function HomePage() {
                 </div>
 
                 {/* Vertical Branding - Sophisticated Restoration */}
-                <div className="absolute right-8 bottom-32 hidden xl:flex flex-col items-center gap-12 rotate-180 [writing-mode:vertical-lr] z-20">
+                <div className="absolute right-8 bottom-40 hidden xl:flex flex-col items-center gap-12 rotate-180 [writing-mode:vertical-lr] z-20">
                     <div className="w-0.5 h-24 gold-gradient"></div>
                     <div className="text-[11px] font-bold tracking-[0.8em] uppercase text-secondary/40 hover:text-primary transition-colors cursor-default whitespace-nowrap">
                         Governance • Culture • Innovation

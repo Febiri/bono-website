@@ -37,21 +37,17 @@ export default function BusinessesPage() {
     return (
         <div className="min-h-screen bg-white">
             {/* Hero Section */}
-            <section className="relative pt-32 pb-20 overflow-hidden text-center md:text-left">
+            <section className="relative pt-24 pb-20 overflow-hidden text-center md:text-left bg-secondary">
                 <div className="absolute inset-0 bg-secondary -z-10"></div>
-                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80')] opacity-10 mix-blend-overlay -z-10"></div>
+                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80')] opacity-10 mix-blend-overlay -z-10 bg-cover bg-center"></div>
 
                 <div className="container-custom">
                     <div className="max-w-3xl">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 border border-primary/30 text-primary text-[10px] font-bold uppercase tracking-widest mb-6">
-                            <span className="relative flex h-2 w-2">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-                            </span>
-                            Economic Hub
+                            Sector Hub
                         </div>
                         <h1 className="text-5xl md:text-7xl font-display text-white mb-8 tracking-tighter">
-                            Municipal <span className="text-primary italic">Business</span> Archive
+                            Business <span className="text-primary italic">Directory</span>
                         </h1>
                         <p className="text-xl text-white/70 leading-relaxed font-light">
                             A curated directory of licensed enterprises contributing to the

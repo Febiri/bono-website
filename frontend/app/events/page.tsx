@@ -27,9 +27,9 @@ export default function EventsPage() {
     return (
         <div className="min-h-screen bg-white">
             {/* Hero Section */}
-            <section className="relative pt-32 pb-20 overflow-hidden">
+            <section className="relative pt-24 pb-20 overflow-hidden bg-secondary text-center md:text-left">
                 <div className="absolute inset-0 bg-secondary -z-10"></div>
-                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&q=80')] opacity-5 mix-blend-overlay -z-10"></div>
+                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&q=80')] opacity-10 mix-blend-overlay -z-10 bg-cover bg-center"></div>
 
                 <div className="container-custom">
                     <div className="max-w-3xl">
@@ -37,7 +37,7 @@ export default function EventsPage() {
                             Civic Calendar
                         </div>
                         <h1 className="text-5xl md:text-7xl font-display text-white mb-8 tracking-tighter">
-                            Municipal <span className="text-primary italic">Events</span> & Ceremonies
+                            Municipal <span className="text-primary italic">Events</span>
                         </h1>
                         <p className="text-xl text-white/70 leading-relaxed font-light">
                             Your guide to the cultural, economic, and civic milestones

@@ -15,19 +15,19 @@ export default function AboutPage() {
     return (
         <div className="min-h-screen bg-white">
             {/* Hero Section */}
-            <section className="relative pt-32 pb-40 overflow-hidden">
+            <section className="relative pt-24 pb-40 overflow-hidden bg-secondary">
                 <div className="absolute inset-0 bg-secondary -z-10"></div>
-                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1541872703-74c5e44383f9?auto=format&fit=crop&q=80')] opacity-10 mix-blend-overlay -z-10"></div>
+                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1541872703-74c5e44383f9?auto=format&fit=crop&q=80')] opacity-10 mix-blend-overlay -z-10 bg-cover bg-center"></div>
 
                 <div className="container-custom relative">
                     <div className="max-w-4xl mx-auto text-center">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 border border-primary/30 text-primary text-[10px] font-bold uppercase tracking-widest mb-8">
                             Heritage & Legacy
                         </div>
-                        <h1 className="text-6xl md:text-9xl font-display text-white mb-12 tracking-tighter leading-none">
-                            The Heart of <span className="text-primary italic">Bono</span>
+                        <h1 className="text-5xl md:text-7xl font-display text-white mb-6">
+                            Bono <span className="text-primary italic">Heritage</span>
                         </h1>
-                        <p className="text-2xl text-white/70 leading-relaxed font-light max-w-2xl mx-auto">
+                        <p className="text-lg text-white/60 max-w-2xl mx-auto">
                             Discover the rich history, vibrant culture, and visionary future
                             of Ghana's most prestigious municipal capital.
                         </p>
