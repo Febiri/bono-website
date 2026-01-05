@@ -189,4 +189,16 @@ export const api = {
         update: (id: string, data: any) => handleResponse(supabase.from('news').update(data).eq('id', id)),
         delete: (id: string) => handleResponse(supabase.from('news').delete().eq('id', id)),
     },
+    // Page Content
+    pageContent: {
+        getAll: (params?: any) => {
+            let query = supabase.from('content').select('*');
+            if (params?.page) query = query.eq('page', params.page);
+            return handleResponse(query.order('order', { ascending: true }));
+        },
+        getById: (id: string) => handleResponse(supabase.from('content').select('*').eq('id', id).single()),
+        create: (data: any) => handleResponse(supabase.from('content').insert(data)),
+        update: (id: string, data: any) => handleResponse(supabase.from('content').update(data).eq('id', id)),
+        delete: (id: string) => handleResponse(supabase.from('content').delete().eq('id', id)),
+    },
 };
