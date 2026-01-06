@@ -11,7 +11,7 @@ interface NewsItem {
     id: string;
     title: string;
     slug: string;
-    content: string;
+    content?: string;
     imageUrl?: string;
     category?: string;
     author?: string;
