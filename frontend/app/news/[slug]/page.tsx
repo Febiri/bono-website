@@ -34,7 +34,7 @@ export default function NewsDetailPage() {
     const loadNews = async () => {
         try {
             const response = await api.news.getBySlug(params.slug as string);
-            setNews(response.data);
+            setNews(response.data as unknown as NewsItem);
         } catch (error) {
             console.error('Failed to load news:', error);
         } finally {
