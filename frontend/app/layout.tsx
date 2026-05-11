@@ -1,22 +1,30 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import ConditionalLayout from "@/components/ConditionalLayout";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-    title: "Sunyani Municipal | Official Website",
-    description: "Official digital platform for Sunyani Municipal, Bono Region, Ghana. Discover our history, culture, businesses, job opportunities, and community events.",
-    keywords: ["Sunyani", "Ghana", "Bono Region", "Municipal", "Business Directory", "Jobs", "Tourism"],
-    authors: [{ name: "Sunyani Municipal" }],
+    title: {
+        default: "Bono Region Portal | Gateway to the Bono Region",
+        template: "%s | Bono Region Portal"
+    },
+    description: "Official Government Portal for the Bono Region, Ghana. Managed by the Bono Regional Coordinating Council. Explore development projects, job opportunities, news, and regional leadership.",
+    keywords: ["Bono Region", "Ghana", "Sunyani", "Regional Government", "Ghana Development", "Bono Districts", "Bono Regional Coordinating Council"],
+    authors: [{ name: "Bono Regional Coordinating Council" }],
     openGraph: {
-        title: "Sunyani Municipal",
-        description: "Official digital platform for Sunyani, Ghana",
+        title: "Bono Region Portal",
+        description: "Official Government Portal for the Bono Region, Ghana",
         type: "website",
         locale: "en_GH",
+        siteName: "Bono Region Portal",
     },
+    twitter: {
+        card: "summary_large_image",
+        title: "Bono Region Portal",
+        description: "Gateway to the Bono Region, Ghana",
+    }
 };
 
 export default function RootLayout({
@@ -27,11 +35,9 @@ export default function RootLayout({
     return (
         <html lang="en">
             <body className={inter.className}>
-                <Header />
-                <main className="min-h-screen">
+                <ConditionalLayout>
                     {children}
-                </main>
-                <Footer />
+                </ConditionalLayout>
             </body>
         </html>
     );

@@ -1,146 +1,93 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import { api } from "@/lib/api";
-import {
-    CalendarIcon,
-    MapPinIcon,
-    UserGroupIcon,
-    ArrowRightIcon,
-    TicketIcon
-} from "@heroicons/react/24/outline";
+import { useState } from 'react';
+import { 
+    Calendar, 
+    MapPin, 
+    Clock, 
+    ArrowRight,
+    Search,
+    PartyPopper
+} from 'lucide-react';
+import Link from 'next/link';
+
+const events = [
+    {
+        title: 'Kwafie Festival',
+        date: 'November 2026',
+        location: 'Dormaa Ahenkro',
+        category: 'Cultural',
+        desc: 'The annual celebration of the Dormaa people to commemorate the bringing of fire to the region.'
+    },
+    {
+        title: 'Bono Development Summit',
+        date: 'June 15, 2026',
+        location: 'Sunyani Technical University',
+        category: 'Conference',
+        desc: 'A gathering of regional leaders and stakeholders to discuss investment and development strategies.'
+    },
+    {
+        title: 'Regional Trade Fair',
+        date: 'August 1-7, 2026',
+        location: 'Sunyani Jubilee Park',
+        category: 'Business',
+        desc: 'Showcasing the agricultural and industrial potential of all 12 districts.'
+    }
+];
 
 export default function EventsPage() {
-    const [eventsList, setEventsList] = useState<any[]>([]);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        const fetchEvents = async () => {
-            setLoading(true);
-            const { data } = await api.events.getAll();
-            setEventsList(data || []);
-            setLoading(false);
-        };
-        fetchEvents();
-    }, []);
-
     return (
-        <div className="min-h-screen bg-white">
-            {/* Hero Section */}
-            <section className="relative pt-24 pb-20 overflow-hidden bg-secondary text-center md:text-left">
-                <div className="absolute inset-0 bg-secondary -z-10"></div>
-                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&q=80')] opacity-10 mix-blend-overlay -z-10 bg-cover bg-center"></div>
-
-                <div className="container-custom">
-                    <div className="max-w-3xl">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 border border-primary/30 text-primary text-[10px] font-bold uppercase tracking-widest mb-6">
-                            Civic Calendar
-                        </div>
-                        <h1 className="text-5xl md:text-7xl font-display text-white mb-8 tracking-tighter">
-                            Municipal <span className="text-primary italic">Events</span>
-                        </h1>
-                        <p className="text-xl text-white/70 leading-relaxed font-light">
-                            Your guide to the cultural, economic, and civic milestones
-                            shaping the life and future of the Sunyani Municipality.
-                        </p>
+        <div className="pt-32 pb-24 bg-gray-50 min-h-screen">
+            <div className="container-custom">
+                {/* Header */}
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-16">
+                    <div>
+                        <span className="text-ghana-red font-bold uppercase tracking-widest text-xs">Calendar</span>
+                        <h1 className="text-4xl md:text-5xl font-bold text-ghana-black mt-4 mb-4">Regional Events</h1>
+                        <p className="text-gray-500 max-w-xl">Join us for festivals, summits, and community gatherings across the Bono Region.</p>
                     </div>
                 </div>
-            </section>
 
-            {/* Events Grid */}
-            <section className="py-24">
-                <div className="container-custom">
-                    <div className="flex justify-between items-center mb-16">
-                        <h2 className="text-3xl font-display text-secondary tracking-tight">Upcoming Engagements</h2>
-                        <div className="hidden md:flex gap-4">
-                            <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-4 py-1.5 rounded-full border border-gray-100">All Months</span>
-                            <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest px-4 py-1.5 rounded-full bg-gray-50">Filtered by Venue</span>
-                        </div>
-                    </div>
-
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
-                        {loading ? (
-                            Array(3).fill(0).map((_, i) => (
-                                <div key={i} className="h-96 bg-gray-50 animate-pulse rounded-3xl"></div>
-                            ))
-                        ) : eventsList.map((event) => (
-                            <EventCard key={event.id} {...event} />
-                        ))}
-                    </div>
-
-                    {/* Past Events Reference */}
-                    <div className="mt-32 pt-24 border-t border-gray-50">
-                        <div className="flex flex-col md:flex-row justify-between items-center gap-12">
-                            <div className="max-w-md text-center md:text-left">
-                                <h3 className="text-2xl font-display text-secondary mb-4">Event Archives</h3>
-                                <p className="text-gray-500 text-sm leading-relaxed">
-                                    Missed an official ceremony? Access our digital archive for photographs, speeches, and recordings of past municipal gatherings.
-                                </p>
+                {/* Events List */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    {events.map((event, i) => (
+                        <div key={i} className="bg-white rounded-[40px] p-8 md:p-12 border border-gray-100 shadow-sm hover:shadow-2xl transition-all group flex flex-col md:flex-row gap-8">
+                            <div className="md:w-32 flex flex-col items-center justify-center bg-ghana-black text-white rounded-3xl p-6 text-center">
+                                <Calendar className="w-8 h-8 text-ghana-gold mb-2" />
+                                <span className="text-[10px] font-black uppercase tracking-widest opacity-60">Scheduled</span>
+                                <span className="text-sm font-bold mt-1 leading-tight">{event.date.split(' ')[0]} {event.date.split(' ')[1] || ''}</span>
                             </div>
-                            <button className="flex items-center gap-3 px-10 py-4 rounded-2xl border border-gray-100 text-secondary text-[10px] font-bold uppercase tracking-widest hover:bg-secondary hover:text-white transition-all group">
-                                Browse Archive
-                                <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                            </button>
+                            <div className="flex-1 space-y-4">
+                                <div className="flex items-center gap-3">
+                                    <span className="bg-ghana-green/10 text-ghana-green px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">
+                                        {event.category}
+                                    </span>
+                                </div>
+                                <h3 className="text-2xl font-bold text-gray-900 group-hover:text-ghana-green transition-colors">{event.title}</h3>
+                                <p className="text-gray-500 text-sm leading-relaxed">{event.desc}</p>
+                                <div className="flex flex-wrap gap-6 pt-4 border-t border-gray-50">
+                                    <div className="flex items-center gap-2 text-xs text-gray-400 font-bold uppercase tracking-widest">
+                                        <MapPin className="w-4 h-4 text-ghana-red" />
+                                        {event.location}
+                                    </div>
+                                    <div className="flex items-center gap-2 text-xs text-gray-400 font-bold uppercase tracking-widest">
+                                        <Clock className="w-4 h-4 text-ghana-gold" />
+                                        9:00 AM onwards
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-            </section>
-        </div>
-    );
-}
-
-function EventCard({
-    title,
-    date,
-    location,
-    organizer,
-    description,
-    category,
-    imageUrl,
-}: any) {
-    return (
-        <div className="group bg-white rounded-[40px] overflow-hidden border border-gray-100 hover:shadow-2xl hover:shadow-secondary/5 transition-all duration-500 flex flex-col h-full">
-            <div className="relative aspect-video overflow-hidden">
-                <img
-                    src={imageUrl || "https://images.unsplash.com/photo-1540575861501-7ad060e39fe1?auto=format&fit=crop&q=80"}
-                    alt={title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <div className="absolute top-6 right-6">
-                    <span className="px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-sm text-secondary text-[10px] font-bold uppercase tracking-widest shadow-lg">
-                        {category}
-                    </span>
-                </div>
-                <div className="absolute bottom-6 left-6 flex gap-2">
-                    <div className="px-3 py-1.5 rounded-xl bg-primary text-white text-[10px] font-bold uppercase tracking-widest shadow-lg">
-                        {date.split(' ')[0]} {date.split(' ')[1]}
-                    </div>
-                </div>
-            </div>
-
-            <div className="p-8 flex flex-col flex-1">
-                <div className="flex items-center gap-2 mb-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-                    <MapPinIcon className="w-4 h-4 text-primary" />
-                    {location}
+                    ))}
                 </div>
 
-                <h3 className="text-2xl font-display text-secondary mb-4 group-hover:text-primary transition-colors leading-tight">
-                    {title}
-                </h3>
-
-                <p className="text-gray-500 text-sm leading-relaxed mb-8 line-clamp-3">
-                    {description}
-                </p>
-
-                <div className="mt-auto pt-6 border-t border-gray-50 flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-[10px] font-bold text-secondary uppercase tracking-widest opacity-60">
-                        <UserGroupIcon className="w-4 h-4" />
-                        {organizer}
-                    </div>
-                    <button className="flex items-center gap-2 text-primary font-bold text-[10px] uppercase tracking-widest group/btn">
-                        Get Details
-                        <TicketIcon className="w-5 h-5 group-hover/btn:rotate-12 transition-transform" />
-                    </button>
+                {/* Submit Event CTA */}
+                <div className="mt-24 text-center py-20 bg-white rounded-[40px] border border-dashed border-gray-200">
+                    <PartyPopper className="w-16 h-16 text-gray-100 mx-auto mb-4" />
+                    <h2 className="text-2xl font-bold text-ghana-black mb-2">Have an Event to Share?</h2>
+                    <p className="text-gray-400 mb-8 max-w-sm mx-auto">Submit community events, town hall meetings, or cultural festivals to be featured on our official calendar.</p>
+                    <Link href="/contact" className="btn-ghana-primary px-10">
+                        Submit Event Details
+                    </Link>
                 </div>
             </div>
         </div>

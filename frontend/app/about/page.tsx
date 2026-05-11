@@ -1,147 +1,135 @@
-import type { Metadata } from "next";
-import {
-    AcademicCapIcon,
-    GlobeAltIcon,
-    HomeModernIcon,
-    SparklesIcon
-} from "@heroicons/react/24/outline";
+'use client';
 
-export const metadata: Metadata = {
-    title: "About Sunyani | Sunyani Municipal",
-    description: "Learn about the history, culture, geography, and heritage of Sunyani, the capital of Bono Region, Ghana.",
-};
+import Image from "next/image";
+import { 
+    MapIcon, 
+    HistoryIcon, 
+    GlobeIcon, 
+    ZapIcon,
+    ArrowRightIcon,
+    LeafIcon,
+    BuildingIcon
+} from "lucide-react";
+import Link from "next/link";
 
-export default function AboutPage() {
+export default function About() {
     return (
-        <div className="min-h-screen bg-white">
-            {/* Hero Section */}
-            <section className="relative pt-24 pb-40 overflow-hidden bg-secondary">
-                <div className="absolute inset-0 bg-secondary -z-10"></div>
-                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1541872703-74c5e44383f9?auto=format&fit=crop&q=80')] opacity-10 mix-blend-overlay -z-10 bg-cover bg-center"></div>
+        <div className="flex flex-col w-full bg-white">
+            {/* 1. HERO SECTION */}
+            <section className="relative h-[60vh] flex items-center overflow-hidden">
+                <Image 
+                    src="/images/hero-landscape.png" 
+                    alt="Bono Region Landscape" 
+                    fill 
+                    className="object-cover brightness-50"
+                />
+                <div className="container-custom relative z-10 text-center text-white">
+                    <h1 className="text-5xl md:text-7xl font-bold mb-6 text-ghana-gold">About Bono Region</h1>
+                    <p className="text-xl text-gray-200 max-w-2xl mx-auto font-light">
+                        The "Heart of Ghana" — a region defined by its rich history, agricultural abundance, and dynamic people.
+                    </p>
+                </div>
+            </section>
 
-                <div className="container-custom relative">
-                    <div className="max-w-4xl mx-auto text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 border border-primary/30 text-primary text-[10px] font-bold uppercase tracking-widest mb-8">
-                            Heritage & Legacy
+            {/* 2. HISTORY & GEOGRAPHY */}
+            <section className="py-24">
+                <div className="container-custom">
+                    <div className="grid lg:grid-cols-2 gap-20 items-center">
+                        <div className="space-y-8">
+                            <div className="inline-flex items-center gap-3 px-4 py-2 bg-ghana-red/10 text-ghana-red rounded-full text-xs font-black uppercase tracking-widest">
+                                <HistoryIcon className="w-4 h-4" />
+                                Our Heritage
+                            </div>
+                            <h2 className="text-4xl font-bold text-ghana-black leading-tight">
+                                A Region Born from <br /> 
+                                <span className="text-ghana-green">Historical Significance</span>
+                            </h2>
+                            <div className="prose prose-lg text-gray-600 leading-relaxed">
+                                <p>
+                                    The Bono Region was created on 13 February 2019 following the 2018 referendum which divided the former Brong-Ahafo Region. Sunyani, known as the "Green City" of Ghana, serves as its administrative capital.
+                                </p>
+                                <p>
+                                    Historically, the Bono people are among the oldest ethnic groups in Ghana, with the Bono Manso kingdom dating back to the 13th century. This region was a major trade hub and the first to practice large-scale gold mining and cocoa production.
+                                </p>
+                            </div>
+                            <div className="grid grid-cols-2 gap-6 pt-8">
+                                <div className="p-6 bg-gray-50 rounded-2xl border border-gray-100">
+                                    <h4 className="font-bold text-ghana-black mb-1">Created</h4>
+                                    <p className="text-sm text-gray-500">February 13, 2019</p>
+                                </div>
+                                <div className="p-6 bg-gray-50 rounded-2xl border border-gray-100">
+                                    <h4 className="font-bold text-ghana-black mb-1">Capital</h4>
+                                    <p className="text-sm text-gray-500">Sunyani</p>
+                                </div>
+                            </div>
                         </div>
-                        <h1 className="text-5xl md:text-7xl font-display text-white mb-6">
-                            Bono <span className="text-primary italic">Heritage</span>
-                        </h1>
-                        <p className="text-lg text-white/60 max-w-2xl mx-auto">
-                            Discover the rich history, vibrant culture, and visionary future
-                            of Ghana's most prestigious municipal capital.
-                        </p>
+                        <div className="relative aspect-[4/3] rounded-[40px] overflow-hidden shadow-2xl">
+                            <Image 
+                                src="/images/hero-landscape.png" 
+                                alt="Geography" 
+                                fill 
+                                className="object-cover"
+                            />
+                            <div className="absolute inset-0 bg-ghana-green/20 mix-blend-overlay"></div>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            {/* History - Split Layout */}
-            <section className="py-32 relative overflow-hidden">
+            {/* 3. CORE PILLARS */}
+            <section className="py-24 bg-ghana-black text-white">
                 <div className="container-custom">
-                    <div className="grid lg:grid-cols-2 gap-24 items-center">
+                    <div className="text-center mb-20">
+                        <h2 className="text-3xl font-bold mb-4 text-white">The Pillars of our Region</h2>
+                        <div className="w-20 h-1 bg-ghana-gold mx-auto"></div>
+                    </div>
+                    <div className="grid md:grid-cols-3 gap-12">
+                        <div className="space-y-6 group">
+                            <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center text-ghana-gold group-hover:bg-ghana-gold group-hover:text-black transition-all">
+                                <LeafIcon className="w-8 h-8" />
+                            </div>
+                            <h3 className="text-2xl font-bold text-white">Agriculture</h3>
+                            <p className="text-gray-400 leading-relaxed">Known as the breadbasket of Ghana, we lead in cocoa, cashew, and food crop production.</p>
+                        </div>
+                        <div className="space-y-6 group">
+                            <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center text-ghana-green group-hover:bg-ghana-green group-hover:text-white transition-all">
+                                <BuildingIcon className="w-8 h-8" />
+                            </div>
+                            <h3 className="text-2xl font-bold text-white">Trade & Commerce</h3>
+                            <p className="text-gray-400 leading-relaxed">Strategically located as a gateway between the south and the north of Ghana.</p>
+                        </div>
+                        <div className="space-y-6 group">
+                            <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center text-ghana-red group-hover:bg-ghana-red group-hover:text-white transition-all">
+                                <GlobeIcon className="w-8 h-8" />
+                            </div>
+                            <h3 className="text-2xl font-bold text-white">Tourism</h3>
+                            <p className="text-gray-400 leading-relaxed">Home to the Bui Dam, historical sites in Wenchi, and the Kintampo Waterfalls nearby.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* 4. DISTRICTS PREVIEW */}
+            <section className="py-24">
+                <div className="container-custom">
+                    <div className="flex flex-col md:flex-row justify-between items-end gap-8 mb-16">
                         <div>
-                            <div className="flex items-center gap-4 mb-8">
-                                <div className="h-1 w-12 bg-primary"></div>
-                                <span className="text-[10px] font-bold text-secondary uppercase tracking-[0.3em]">Historical Narrative</span>
-                            </div>
-                            <h2 className="text-5xl font-display text-secondary mb-12 tracking-tight">A Legacy of <span className="text-primary">Awakening</span></h2>
-                            <div className="space-y-8 text-gray-500 text-lg leading-relaxed font-light">
-                                <p>
-                                    Sunyani stands as a testament to the resilience and vision of the Asona clan.
-                                    The name itself—derived from "Asona" and "Nyan"—speaks to a place of perpetual
-                                    awakening and progress.
-                                </p>
-                                <p>
-                                    From its beginnings as a strategic pre-colonial trading post to its current status
-                                    as the administrative heart of the Bono Region, Sunyani has always been a beacon
-                                    of commerce and cultural integration.
-                                </p>
-                            </div>
+                            <h2 className="text-4xl font-bold text-ghana-black mb-4">Our 12 Administrative Districts</h2>
+                            <p className="text-gray-500 max-w-xl">Each district contributes uniquely to the socioeconomic fabric of the Bono Region.</p>
                         </div>
-                        <div className="relative">
-                            <div className="absolute -inset-4 bg-gray-50 rounded-[60px] -z-10 transform rotate-2"></div>
-                            <div className="bg-white border border-gray-100 rounded-[60px] p-12 shadow-2xl shadow-secondary/5">
-                                <h3 className="text-2xl font-display text-secondary mb-12">Municipal Milestones</h3>
-                                <ul className="space-y-12">
-                                    {[
-                                        { year: "1960", label: "Municipal Status", desc: "Officially declared the administrative capital." },
-                                        { year: "1954", label: "Regional Hub", desc: "Designated as the commercial center of Bono." },
-                                        { year: "Pres.", label: "Innovation Leader", desc: "Ranked as the cleanest and most organized city in Ghana." }
-                                    ].map((milestone) => (
-                                        <li key={milestone.year} className="flex gap-8 group">
-                                            <div className="text-primary font-display text-2xl font-bold opacity-30 group-hover:opacity-100 transition-opacity">{milestone.year}</div>
-                                            <div>
-                                                <h4 className="text-secondary font-bold text-sm uppercase tracking-widest mb-2">{milestone.label}</h4>
-                                                <p className="text-gray-400 text-sm leading-relaxed">{milestone.desc}</p>
-                                            </div>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        </div>
+                        <Link href="/districts" className="btn-ghana-primary px-10 flex items-center gap-2">
+                            View Districts Directory <ArrowRightIcon className="w-5 h-5" />
+                        </Link>
                     </div>
-                </div>
-            </section>
-
-            {/* Geography - Data Oriented */}
-            <section className="py-32 bg-secondary relative overflow-hidden">
-                <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
-                <div className="container-custom relative z-10">
-                    <div className="max-w-2xl mb-24">
-                        <h2 className="text-5xl font-display text-white mb-8 tracking-tight">Geographic <span className="text-primary italic">Precision</span></h2>
-                        <p className="text-white/50 text-xl font-light leading-relaxed">
-                            Strategically located in the forest-savanna transitional zone, Sunyani
-                            offers a unique ecological balance that fosters both agriculture and modern industry.
-                        </p>
-                    </div>
-
-                    <div className="grid md:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
                         {[
-                            { icon: GlobeAltIcon, label: "Total Area", value: "506.7", unit: "km²" },
-                            { icon: AcademicCapIcon, label: "Elevation", value: "310", unit: "meters" },
-                            { icon: HomeModernIcon, label: "Zones", value: "12", unit: "Districts" },
-                            { icon: SparklesIcon, label: "Climate", value: "26.5", unit: "°C Avg" }
-                        ].map((stat) => (
-                            <div key={stat.label} className="p-12 rounded-[40px] bg-white/5 border border-white/10 group hover:bg-white hover:border-white transition-all duration-700">
-                                <stat.icon className="w-8 h-8 text-primary mb-8 group-hover:scale-110 transition-transform" />
-                                <div className="text-white group-hover:text-secondary transition-colors">
-                                    <div className="text-[10px] font-bold uppercase tracking-[0.2em] mb-4 opacity-50">{stat.label}</div>
-                                    <div className="text-5xl font-display tracking-tighter tabular-nums mb-1">{stat.value}</div>
-                                    <div className="text-[10px] font-bold uppercase tracking-widest text-primary">{stat.unit}</div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* Attractions - Visual Grid */}
-            <section className="py-32">
-                <div className="container-custom">
-                    <div className="text-center mb-24">
-                        <h2 className="text-5xl font-display text-secondary tracking-tight">Points of <span className="text-primary italic">Excellence</span></h2>
-                    </div>
-
-                    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                        {[
-                            { name: "Central Market", tag: "Trade", img: "https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&q=80" },
-                            { name: "Coronation Park", tag: "Civic", img: "https://images.unsplash.com/photo-1541872703-74c5e44383f9?auto=format&fit=crop&q=80" },
-                            { name: "Regional Museum", tag: "Culture", img: "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&q=80" },
-                            { name: "Craft Centers", tag: "Arts", img: "https://images.unsplash.com/photo-1531123897727-8f129e16fd3c?auto=format&fit=crop&q=80" }
-                        ].map((item) => (
-                            <div key={item.name} className="group cursor-pointer">
-                                <div className="relative aspect-[3/4] rounded-[30px] overflow-hidden mb-6 shadow-xl">
-                                    <img
-                                        src={item.img}
-                                        alt={item.name}
-                                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-8">
-                                        <div className="text-[10px] font-bold text-primary uppercase tracking-widest mb-2">{item.tag}</div>
-                                        <div className="text-white font-display text-xl">{item.name}</div>
-                                    </div>
-                                </div>
-                                <h4 className="text-secondary font-bold text-sm uppercase tracking-widest text-center group-hover:text-primary transition-colors">{item.name}</h4>
+                            'Sunyani Municipal', 'Sunyani West', 'Berekum East', 'Berekum West', 
+                            'Dormaa Central', 'Dormaa East', 'Dormaa West', 'Banda', 
+                            'Tain', 'Wenchi Municipal', 'Jaman North', 'Jaman South'
+                        ].map((d, i) => (
+                            <div key={i} className="p-6 bg-gray-50 rounded-2xl text-center border border-gray-100 hover:border-ghana-green transition-all hover:shadow-lg group">
+                                <MapIcon className="w-6 h-6 text-gray-300 mx-auto mb-3 group-hover:text-ghana-green" />
+                                <span className="text-xs font-bold text-gray-700">{d}</span>
                             </div>
                         ))}
                     </div>

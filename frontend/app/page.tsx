@@ -1,222 +1,230 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import { api } from "@/lib/api";
+import Image from "next/image";
 import Link from "next/link";
-import {
-    BuildingOfficeIcon,
-    BriefcaseIcon,
-    MegaphoneIcon,
-    CalendarDaysIcon,
-    PhotoIcon,
-    MapPinIcon,
-    ArrowRightIcon,
-    CheckBadgeIcon
+import { 
+    ArrowRightIcon, 
+    NewspaperIcon, 
+    BriefcaseIcon, 
+    MapIcon, 
+    UserGroupIcon, 
+    BuildingOffice2Icon,
+    CameraIcon
 } from "@heroicons/react/24/outline";
 
-export default function HomePage() {
-    const [featuredLeaders, setFeaturedLeaders] = useState<any[]>([]);
-    const [loading, setLoading] = useState(true);
+const stats = [
+    { label: 'Population', value: '1,208,651', sub: '2021 Census' },
+    { label: 'Districts', value: '12', sub: 'Administrative Units' },
+    { label: 'Total Area', value: '39,557', sub: 'Square Kilometers' },
+    { label: 'Regional Capital', value: 'Sunyani', sub: 'Gateway City' },
+];
 
-    useEffect(() => {
-        const fetchLeaders = async () => {
-            setLoading(true);
-            const { data } = await api.leaders.getAll();
-            setFeaturedLeaders(data?.slice(0, 2) || []);
-            setLoading(false);
-        };
-        fetchLeaders();
-    }, []);
+const quickLinks = [
+    { name: 'Government Leaders', icon: UserGroupIcon, href: '/leadership', color: 'bg-ghana-red' },
+    { name: 'Development Projects', icon: BuildingOffice2Icon, href: '/projects', color: 'bg-ghana-gold' },
+    { name: 'Job Opportunities', icon: BriefcaseIcon, href: '/jobs', color: 'bg-ghana-green' },
+    { name: 'Regional News', icon: NewspaperIcon, href: '/news', color: 'bg-ghana-black' },
+    { name: 'Explore Tourism', icon: CameraIcon, href: '/tourism', color: 'bg-ghana-red' },
+    { name: 'Districts Directory', icon: MapIcon, href: '/districts', color: 'bg-ghana-green' },
+];
 
+export default function Home() {
     return (
-        <div className="relative overflow-hidden">
-            {/* High-End Hero Section */}
-            <section className="relative min-h-[90vh] flex items-center pt-32">
-                <div className="absolute inset-0 z-0">
-                    <div className="absolute inset-0 bg-gradient-to-b from-white via-white/80 to-transparent z-10"></div>
-                    <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1523438097204-575a40291d05?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-20 transform scale-110"></div>
-                </div>
-
-                <div className="container-custom relative z-20">
-                    <div className="max-w-4xl">
-                        <span className="kente-tag mb-6 inline-block">The Jewel of the Bono Region</span>
-                        <h1 className="text-6xl md:text-8xl font-display text-secondary leading-[0.9] mb-8 animate-fade-in">
-                            A Future-Ready <br />
-                            <span className="text-primary italic font-light">Municipal Assembly</span>
-                        </h1>
-                        <p className="text-xl md:text-2xl text-secondary/70 mb-12 max-w-2xl leading-relaxed animate-slide-up">
-                            Driving sustainable growth, cultural excellence, and modern infrastructure for the people of Sunyani.
-                        </p>
-                        <div className="flex flex-wrap gap-6 items-center animate-slide-up" style={{ animationDelay: '200ms' }}>
-                            <Link href="/about" className="btn-primary px-10">
-                                Discover Our Vision
-                            </Link>
-                            <Link href="/businesses" className="group flex items-center gap-3 font-bold text-secondary hover:text-primary transition-all">
-                                Explore Services <ArrowRightIcon className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
-                            </Link>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Vertical Branding - Sophisticated Restoration */}
-                <div className="absolute right-8 bottom-40 hidden xl:flex flex-col items-center gap-12 rotate-180 [writing-mode:vertical-lr] z-20">
-                    <div className="w-0.5 h-24 gold-gradient"></div>
-                    <div className="text-[11px] font-bold tracking-[0.8em] uppercase text-secondary/40 hover:text-primary transition-colors cursor-default whitespace-nowrap">
-                        Governance • Culture • Innovation
-                    </div>
-                </div>
-            </section>
-
-            {/* Core Pillars Section - Governance, Culture, Innovation */}
-            <section className="py-24 bg-white relative">
-                <div className="container-custom">
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
-                        <div className="group space-y-4">
-                            <div className="w-16 h-16 bg-secondary/5 rounded-2xl flex items-center justify-center mx-auto group-hover:bg-secondary group-hover:text-white transition-all duration-500">
-                                <CheckBadgeIcon className="w-8 h-8 text-primary group-hover:text-white" />
-                            </div>
-                            <h3 className="text-2xl font-display text-secondary">Governance</h3>
-                            <p className="text-secondary/60">Professional, transparent, and citizen-focused municipal leadership.</p>
-                        </div>
-                        <div className="group space-y-4">
-                            <div className="w-16 h-16 bg-secondary/5 rounded-2xl flex items-center justify-center mx-auto group-hover:bg-secondary group-hover:text-white transition-all duration-500">
-                                <PhotoIcon className="w-8 h-8 text-primary group-hover:text-white" />
-                            </div>
-                            <h3 className="text-2xl font-display text-secondary">Culture</h3>
-                            <p className="text-secondary/60">Preserving and celebrating the rich heritage of the Bono people.</p>
-                        </div>
-                        <div className="group space-y-4">
-                            <div className="w-16 h-16 bg-secondary/5 rounded-2xl flex items-center justify-center mx-auto group-hover:bg-secondary group-hover:text-white transition-all duration-500">
-                                <MegaphoneIcon className="w-8 h-8 text-primary group-hover:text-white" />
-                            </div>
-                            <h3 className="text-2xl font-display text-secondary">Innovation</h3>
-                            <p className="text-secondary/60">Leveraging digital solutions for modern infrastructure and services.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* Leadership Section - Professional & Presentable */}
-            <section className="section bg-secondary text-white relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-full h-1 gold-gradient"></div>
+        <div className="flex flex-col w-full">
+            {/* 1. HERO SECTION */}
+            <section className="relative h-[90vh] min-h-[600px] flex items-center overflow-hidden">
+                <Image 
+                    src="/images/hero-landscape.png" 
+                    alt="Bono Region Landscape" 
+                    fill 
+                    className="object-cover brightness-[0.4]"
+                    priority
+                />
                 <div className="container-custom relative z-10">
-                    <div className="grid lg:grid-cols-2 gap-20 items-center">
-                        <div className="relative">
-                            <div className="absolute -top-10 -left-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl"></div>
-                            <h2 className="text-4xl md:text-5xl text-white mb-8 kente-underline">
-                                Our Leadership
-                            </h2>
-                            <p className="text-lg text-white/70 mb-10 leading-relaxed">
-                                Under the strategic direction of our Municipal leadership, we are building a legacy of
-                                transparency and development that puts every citizen of Sunyani first.
-                            </p>
-                            <div className="space-y-6">
-                                <LeadershipPoint text="Transparent Governance & Accountability" />
-                                <LeadershipPoint text="Modern Infrastructure Development" />
-                                <LeadershipPoint text="Economic Empowerment Initiatives" />
+                    <div className="max-w-3xl animate-in">
+                        <div className="flex items-center gap-2 mb-6">
+                            <div className="w-12 h-1 bg-ghana-gold"></div>
+                            <span className="text-ghana-gold uppercase tracking-[0.3em] font-bold text-sm">Official Government Portal</span>
+                        </div>
+                        <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-[1.1]">
+                            Welcome to the <br />
+                            <span className="text-ghana-gold">Bono Region</span>
+                        </h1>
+                        <p className="text-xl text-gray-200 mb-10 leading-relaxed font-light max-w-2xl">
+                            The heart of Ghana's agricultural and economic growth. Discover our rich culture, administrative leadership, and transformative development projects.
+                        </p>
+                        <div className="flex flex-col sm:flex-row gap-4">
+                            <Link href="/about" className="btn-ghana-gold px-10 py-4 text-base group">
+                                Explore the Region
+                                <ArrowRightIcon className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                            </Link>
+                            <Link href="/projects" className="btn-ghana-primary px-10 py-4 text-base bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 transition-all">
+                                View Development Projects
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+                
+                {/* Ghana colors strip at bottom of hero */}
+                <div className="absolute bottom-0 left-0 w-full h-2 flex">
+                    <div className="flex-1 bg-[#CE1126]"></div>
+                    <div className="flex-1 bg-[#FCD116]"></div>
+                    <div className="flex-1 bg-[#006B3F]"></div>
+                </div>
+            </section>
+
+            {/* 2. STATS BAR */}
+            <section className="bg-white py-12 border-b border-gray-100">
+                <div className="container-custom">
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                        {stats.map((stat, i) => (
+                            <div key={i} className="flex flex-col items-center text-center group">
+                                <span className="text-3xl md:text-4xl font-bold text-ghana-black mb-1 group-hover:text-ghana-green transition-colors">
+                                    {stat.value}
+                                    {stat.label === 'Total Area' && <span className="text-sm align-top ml-1 font-medium">km²</span>}
+                                </span>
+                                <span className="text-sm font-bold uppercase tracking-widest text-ghana-green mb-1">{stat.label}</span>
+                                <span className="text-xs text-gray-400">{stat.sub}</span>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* 3. QUICK LINKS GRID */}
+            <section className="py-24 bg-gray-50">
+                <div className="container-custom">
+                    <div className="text-center mb-16">
+                        <h2 className="text-3xl md:text-4xl font-bold text-ghana-black mb-4">How can we help you?</h2>
+                        <p className="text-gray-500 max-w-2xl mx-auto">Quickly access regional services, information, and opportunities across the Bono Region.</p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {quickLinks.map((link, i) => (
+                            <Link key={i} href={link.href} className="group bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                                <div className={`w-14 h-14 ${link.color} rounded-xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform`}>
+                                    <link.icon className="w-8 h-8 text-white" />
+                                </div>
+                                <h3 className="text-xl font-bold text-ghana-black mb-2 group-hover:text-ghana-green transition-colors">{link.name}</h3>
+                                <p className="text-sm text-gray-500 mb-6 leading-relaxed">Access the official database of {link.name.toLowerCase()} in the Bono Region.</p>
+                                <div className="flex items-center text-ghana-green font-bold text-xs uppercase tracking-widest">
+                                    Learn More <ArrowRightIcon className="w-4 h-4 ml-2" />
+                                </div>
+                            </Link>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* 4. MINISTER'S MESSAGE */}
+            <section className="py-24 bg-white overflow-hidden">
+                <div className="container-custom">
+                    <div className="flex flex-col lg:flex-row items-center gap-16">
+                        <div className="relative w-full lg:w-1/2 aspect-square max-w-md">
+                            <div className="absolute inset-0 bg-ghana-gold translate-x-4 translate-y-4 rounded-3xl"></div>
+                            <div className="relative h-full w-full rounded-3xl overflow-hidden shadow-2xl">
+                                <Image 
+                                    src="/images/minister.png" 
+                                    alt="Regional Minister" 
+                                    fill 
+                                    className="object-cover"
+                                />
+                            </div>
+                            <div className="absolute -bottom-6 -right-6 bg-ghana-green text-white p-6 rounded-2xl shadow-xl max-w-[240px]">
+                                <p className="text-sm italic font-medium">"Our vision is to transform the Bono Region into a modern economic hub through innovation and inclusive governance."</p>
                             </div>
                         </div>
-                        <div className="grid md:grid-cols-2 gap-6">
-                            {loading ? (
-                                Array(2).fill(0).map((_, i) => (
-                                    <div key={i} className="h-64 bg-white/5 animate-pulse rounded-2xl"></div>
-                                ))
-                            ) : featuredLeaders.map((leader) => (
-                                <LeadershipCard
-                                    key={leader.id}
-                                    name={leader.name}
-                                    title={leader.title}
-                                    image={leader.imageUrl || ''}
-                                />
-                            ))}
+                        <div className="w-full lg:w-1/2">
+                            <div className="mb-6">
+                                <span className="text-ghana-red font-bold uppercase tracking-widest text-xs">Regional Leadership</span>
+                                <h2 className="text-4xl font-bold text-ghana-black mt-2 mb-4">Message from the Regional Minister</h2>
+                                <div className="w-20 h-1.5 bg-ghana-gold rounded-full"></div>
+                            </div>
+                            <div className="prose prose-lg text-gray-600 mb-10 leading-relaxed">
+                                <p>Welcome to the official portal of the Bono Region. As your Regional Minister, my commitment is to ensure that every citizen and investor has access to the information and services they need to thrive.</p>
+                                <p>This digital gateway reflects our dedication to transparency, accountability, and the efficient delivery of government services across all our 12 districts.</p>
+                            </div>
+                            <div className="flex flex-col gap-1">
+                                <span className="font-bold text-ghana-black text-xl">Hon. Justina Owusu-Banahene</span>
+                                <span className="text-ghana-green font-semibold uppercase tracking-widest text-sm">Bono Regional Minister</span>
+                            </div>
+                            <Link href="/leadership/minister" className="inline-flex items-center mt-8 text-ghana-red font-bold hover:gap-3 transition-all">
+                                Read Full Biography <ArrowRightIcon className="w-5 h-5 ml-2" />
+                            </Link>
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* Service Excellence - Glass Cards */}
-            <section className="section bg-white">
-                <div className="container-custom">
-                    <div className="text-center mb-20 max-w-3xl mx-auto">
-                        <h2 className="mb-6">Civic Services</h2>
-                        <p className="text-secondary/60 text-lg">
-                            Access critical information and resources designed to facilitate
-                            growth and community well-being in our municipality.
+            {/* 5. NEWS & PROJECTS HUB */}
+            <section className="py-32 relative overflow-hidden bg-ghana-black">
+                {/* Decorative background elements */}
+                <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-ghana-green/10 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2"></div>
+                <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-ghana-red/5 blur-[120px] rounded-full translate-y-1/2 -translate-x-1/2"></div>
+                
+                <div className="container-custom relative z-10">
+                    <div className="max-w-4xl mx-auto text-center mb-20">
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-ghana-gold text-[10px] font-black uppercase tracking-[0.3em] mb-6">
+                            Stay Updated
+                        </div>
+                        <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 tracking-tight">
+                            Regional <span className="text-ghana-gold">Updates</span> Hub
+                        </h2>
+                        <p className="text-gray-400 text-lg leading-relaxed max-w-2xl mx-auto">
+                            The latest insights, press releases, and development milestones from across our 12 administrative districts.
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-                        <ServiceBox
-                            icon={<BuildingOfficeIcon className="w-8 h-8" />}
-                            title="Commerce Hub"
-                            desc="Comprehensive business directory and investment resources."
-                            link="/businesses"
-                        />
-                        <ServiceBox
-                            icon={<BriefcaseIcon className="w-8 h-8" />}
-                            title="Career Gateway"
-                            desc="Connecting local talent with verified job opportunities."
-                            link="/jobs"
-                        />
-                        <ServiceBox
-                            icon={<MapPinIcon className="w-8 h-8" />}
-                            title="Bono Tourism"
-                            desc="Discover the rich cultural sites and natural beauty."
-                            link="/tourism"
-                        />
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                        {/* News Portal Card */}
+                        <Link href="/news" className="group relative overflow-hidden rounded-[40px] p-1 bg-gradient-to-br from-white/20 to-transparent">
+                            <div className="relative h-full bg-[#111] rounded-[39px] p-10 md:p-14 transition-all duration-500 group-hover:bg-transparent overflow-hidden">
+                                {/* Hover background effect */}
+                                <div className="absolute inset-0 bg-gradient-to-br from-ghana-gold/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                                
+                                <div className="relative z-10">
+                                    <div className="w-16 h-16 bg-ghana-gold/10 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500">
+                                        <NewspaperIcon className="w-8 h-8 text-ghana-gold" />
+                                    </div>
+                                    <h3 className="text-3xl font-bold text-white mb-4">News & Press</h3>
+                                    <p className="text-gray-400 text-sm leading-relaxed mb-10 max-w-xs">
+                                        Official statements, media releases, and community stories from the Regional Coordinating Council.
+                                    </p>
+                                    <div className="flex items-center gap-2 text-ghana-gold font-black text-xs uppercase tracking-[0.2em] group-hover:gap-4 transition-all">
+                                        Enter News Portal <ArrowRightIcon className="w-4 h-4" />
+                                    </div>
+                                </div>
+
+                                {/* Abstract decorative shape */}
+                                <div className="absolute -bottom-10 -right-10 w-40 h-40 border border-white/5 rounded-full group-hover:scale-150 transition-transform duration-1000"></div>
+                            </div>
+                        </Link>
+
+                        {/* Projects Portal Card */}
+                        <Link href="/projects" className="group relative overflow-hidden rounded-[40px] p-1 bg-gradient-to-br from-white/20 to-transparent">
+                            <div className="relative h-full bg-[#111] rounded-[39px] p-10 md:p-14 transition-all duration-500 group-hover:bg-transparent overflow-hidden">
+                                {/* Hover background effect */}
+                                <div className="absolute inset-0 bg-gradient-to-br from-ghana-green/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                                
+                                <div className="relative z-10">
+                                    <div className="w-16 h-16 bg-ghana-green/10 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500">
+                                        <BuildingOffice2Icon className="w-8 h-8 text-ghana-green" />
+                                    </div>
+                                    <h3 className="text-3xl font-bold text-white mb-4">Regional Projects</h3>
+                                    <p className="text-gray-400 text-sm leading-relaxed mb-10 max-w-xs">
+                                        Track the progress of infrastructure, education, and healthcare initiatives across the region.
+                                    </p>
+                                    <div className="flex items-center gap-2 text-ghana-green font-black text-xs uppercase tracking-[0.2em] group-hover:gap-4 transition-all">
+                                        View Projects Track <ArrowRightIcon className="w-4 h-4" />
+                                    </div>
+                                </div>
+
+                                {/* Abstract decorative shape */}
+                                <div className="absolute -bottom-10 -right-10 w-40 h-40 border border-white/5 rounded-full group-hover:scale-150 transition-transform duration-1000"></div>
+                            </div>
+                        </Link>
                     </div>
                 </div>
             </section>
         </div>
-    );
-}
-
-function LeadershipPoint({ text }: { text: string }) {
-    return (
-        <div className="flex items-center gap-4 text-white/90">
-            <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30">
-                <CheckBadgeIcon className="w-4 h-4 text-primary" />
-            </div>
-            <span className="font-semibold">{text}</span>
-        </div>
-    );
-}
-
-function LeadershipCard({ name, title, image }: { name: string; title: string, image: string }) {
-    return (
-        <div className="glass-card bg-white/5 border-white/10 p-6 flex flex-col items-center text-center">
-            <div className="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-primary bg-secondary/20 flex items-center justify-center">
-                {image ? (
-                    <img src={image} alt={name} className="w-full h-full object-cover" />
-                ) : (
-                    <div className="w-12 h-12 text-primary opacity-50">
-                        <svg fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-                        </svg>
-                    </div>
-                )}
-            </div>
-            <h4 className="text-white text-lg mb-1">{name}</h4>
-            <div className="text-primary text-xs font-bold uppercase tracking-widest">{title}</div>
-        </div>
-    );
-}
-
-function ServiceBox({ icon, title, desc, link }: { icon: any; title: string; desc: string; link: string }) {
-    return (
-        <Link href={link} className="glass-card p-10 group hover:bg-secondary transition-all duration-500">
-            <div className="text-primary mb-6 group-hover:scale-110 transition-transform duration-500">
-                {icon}
-            </div>
-            <h3 className="text-2xl mb-4 group-hover:text-white transition-colors">
-                {title}
-            </h3>
-            <p className="text-secondary/60 group-hover:text-white/60 transition-colors mb-8">
-                {desc}
-            </p>
-            <div className="flex items-center gap-2 text-primary font-bold group-hover:text-white transition-colors">
-                Explore <ArrowRightIcon className="w-4 h-4" />
-            </div>
-        </Link>
     );
 }

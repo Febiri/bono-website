@@ -2,114 +2,113 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap');
-
 @layer base {
   :root {
-    /* Premium Bono Palette */
-    --primary: #D4AF37;
-    /* Metallic Gold */
-    --primary-light: #F4D03F;
-    --primary-dark: #996515;
-
-    --secondary: #1E3F20;
-    /* Deep Forest Green */
-    --secondary-light: #2D5A27;
-    --secondary-dark: #0F2A10;
-
-    --accent: #B22222;
-    /* Royal Terracotta */
-    --accent-light: #E34234;
-    --accent-dark: #800000;
-
-    --foreground: #1A1A1A;
-    --background: #FFFFFF;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 155 100% 21%; /* Ghana Green #006B3F */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 48 97% 54%; /* Ghana Gold #FCD116 */
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 353 86% 44%; /* Ghana Red #CE1126 */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 155 100% 21%;
+    --radius: 0.75rem;
   }
 
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 48 97% 54%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 155 100% 21%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 353 86% 44%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 48 97% 54%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
   body {
-    @apply font-sans text-foreground bg-white selection:bg-primary/30 antialiased overflow-x-hidden;
-    background-image:
-      radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.03) 0px, transparent 50%),
-      radial-gradient(at 100% 0%, rgba(30, 63, 32, 0.03) 0px, transparent 50%);
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(252, 209, 22, 0.05) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(0, 107, 63, 0.05) 0px, transparent 50%);
     background-attachment: fixed;
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-display tracking-tighter text-secondary;
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight text-ghana-black;
   }
 }
 
 @layer components {
-  .btn-primary {
-    @apply bg-secondary hover:bg-primary text-white font-bold py-4 px-10 rounded-2xl transition-all duration-500 shadow-2xl shadow-secondary/20 hover:shadow-primary/20 active:scale-95 text-center;
+  .btn-ghana {
+    @apply inline-flex items-center justify-center rounded-xl px-8 py-3 text-sm font-semibold transition-all hover:scale-105 active:scale-95 shadow-lg;
+  }
+  
+  .btn-ghana-primary {
+    @apply btn-ghana bg-ghana-green text-white hover:bg-ghana-green/90 shadow-ghana-green/20;
   }
 
-  .glass-card {
-    @apply bg-white/60 backdrop-blur-3xl border border-white/40 shadow-2xl shadow-secondary/5 rounded-[40px] overflow-hidden transition-all duration-700;
+  .btn-ghana-gold {
+    @apply btn-ghana bg-ghana-gold text-ghana-black hover:bg-ghana-gold/90 shadow-ghana-gold/20;
+  }
+
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-xl rounded-2xl;
   }
 
   .container-custom {
-    @apply max-w-7xl mx-auto px-6 lg:px-12;
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
 }
 
 @layer utilities {
-  .font-sans {
-    font-family: 'Outfit', sans-serif;
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .ghana-gradient {
+    background: linear-gradient(to right, #CE1126, #FCD116, #006B3F);
   }
 
-  .font-display {
-    font-family: 'Playfair Display', serif;
+  .animate-in {
+    animation: animate-in 0.5s ease-out forwards;
   }
 
-  .gold-gradient {
-    background: linear-gradient(135deg, #D4AF37, #F4D03F, #996515);
-  }
-
-  .gold-gradient-diagonal {
-    background: linear-gradient(45deg, #D4AF37, #F4D03F, #996515);
-  }
-
-  .animate-slide-up {
-    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-
-  @keyframes slideUp {
+  @keyframes animate-in {
     from {
-      transform: translateY(30px);
       opacity: 0;
+      transform: translateY(10px);
     }
-
     to {
-      transform: translateY(0);
       opacity: 1;
+      transform: translateY(0);
     }
   }
-
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  @keyframes float {
-    0% {
-      transform: translateY(0px);
-    }
-
-    50% {
-      transform: translateY(-20px);
-    }
-
-    100% {
-      transform: translateY(0px);
-    }
-  }
-}
+}

@@ -1,176 +1,124 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import { api } from "@/lib/api";
-import {
-    CalendarIcon,
-    EyeIcon,
-    ArrowRightIcon,
-    ShareIcon
-} from "@heroicons/react/24/outline";
-import Link from "next/link";
+import { useState, useEffect } from 'react';
+import { supabase } from '@/lib/supabase';
+import Image from 'next/image';
+import Link from 'next/link';
+import { 
+    Calendar, 
+    User, 
+    ArrowRight,
+    Search,
+    Newspaper
+} from 'lucide-react';
 
 export default function NewsPage() {
-    const [newsItems, setNewsItems] = useState<any[]>([]);
+    const [news, setNews] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
-    const [selectedCategory, setSelectedCategory] = useState("All News");
-    const categories = ["All News", "Governance", "Development", "Enforcement", "Civic"];
+    const [searchTerm, setSearchTerm] = useState('');
 
     useEffect(() => {
         const fetchNews = async () => {
-            setLoading(true);
-            const categoryParam = selectedCategory === "All News" ? undefined : selectedCategory;
-            const { data } = await api.news.getAll({ category: categoryParam });
-            setNewsItems(data || []);
+            const { data } = await supabase
+                .from('news')
+                .select('*')
+                .eq('is_published', true)
+                .order('published_at', { ascending: false });
+            
+            if (data) setNews(data);
             setLoading(false);
         };
         fetchNews();
-    }, [selectedCategory]);
+    }, []);
 
-    return (
-        <div className="min-h-screen bg-white">
-            {/* Hero Section */}
-            <section className="relative pt-24 pb-40 overflow-hidden bg-secondary">
-                <div className="absolute inset-0 bg-secondary -z-10"></div>
-                <div className="absolute inset-0 gold-gradient-diagonal opacity-10 -z-10"></div>
-
-                <div className="container-custom relative">
-                    <div className="max-w-3xl">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 border border-primary/30 text-primary text-[10px] font-bold uppercase tracking-widest mb-6">
-                            Press Room
-                        </div>
-                        <h1 className="text-5xl md:text-8xl font-display text-white mb-8 tracking-tighter leading-none">
-                            The <span className="text-primary italic">Sunyani</span> Gazette
-                        </h1>
-                        <p className="text-xl text-white/70 leading-relaxed font-light">
-                            Official press releases, policy updates, and progress reports
-                            directly from the Municipal Assembly.
-                        </p>
-                    </div>
-                </div>
-
-                {/* Categories - Overlapping */}
-                <div className="absolute bottom-0 left-0 w-full transform translate-y-1/2 overflow-x-auto pb-4 scrollbar-hide">
-                    <div className="container-custom flex gap-4">
-                        {categories.map((category) => (
-                            <button
-                                key={category}
-                                onClick={() => setSelectedCategory(category)}
-                                className={`whitespace-nowrap px-8 py-5 rounded-2xl font-display text-sm font-bold tracking-tight shadow-2xl transition-all border ${selectedCategory === category
-                                    ? "bg-primary text-white border-primary"
-                                    : "bg-white text-secondary border-gray-100 hover:border-primary/30"
-                                    }`}
-                            >
-                                {category}
-                            </button>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* News Grid */}
-            <section className="pt-40 pb-24">
-                <div className="container-custom">
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
-                        {loading ? (
-                            Array(3).fill(0).map((_, i) => (
-                                <div key={i} className="h-96 bg-gray-50 animate-pulse rounded-3xl"></div>
-                            ))
-                        ) : newsItems.map((item) => (
-                            <NewsCard key={item.id} {...item} />
-                        ))}
-                    </div>
-
-                    {/* Newsletter Subscription */}
-                    <div className="mt-32 p-16 rounded-[40px] bg-secondary relative overflow-hidden group">
-                        <div className="absolute top-0 right-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/graphy.png')] opacity-10"></div>
-                        <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12">
-                            <div className="max-w-xl text-center lg:text-left">
-                                <h2 className="text-4xl font-display text-white mb-6">Subscribe to Official Transmissions</h2>
-                                <p className="text-white/60 leading-relaxed font-light">
-                                    Receive verified news and emergency alerts directly from the
-                                    Sunyani Municipal administration.
-                                </p>
-                            </div>
-                            <div className="w-full max-w-md">
-                                <form className="flex gap-2">
-                                    <input
-                                        type="email"
-                                        placeholder="Your official email"
-                                        className="flex-1 px-8 py-5 rounded-2xl bg-white/5 border border-white/10 text-white placeholder-white/30 outline-none focus:border-primary transition-all"
-                                    />
-                                    <button className="gold-gradient px-10 py-5 rounded-2xl text-white font-bold text-sm tracking-widest uppercase shadow-xl hover:scale-105 transition-all">
-                                        Join
-                                    </button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>
+    const filteredNews = news.filter(item => 
+        item.title.toLowerCase().includes(searchTerm.toLowerCase())
     );
-}
 
-function NewsCard({
-    title,
-    excerpt,
-    imageUrl,
-    category,
-    author,
-    publishedAt,
-    views,
-    slug
-}: any) {
     return (
-        <article className="group relative flex flex-col h-full bg-white transition-all duration-500">
-            <Link href={`/news/${slug}`} className="block overflow-hidden rounded-3xl mb-8 relative aspect-[16/10]">
-                <img
-                    src={imageUrl || "https://images.unsplash.com/photo-1541872703-74c5e44383f9?auto=format&fit=crop&q=80"}
-                    alt={title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
-                    <span className="text-white text-[10px] font-bold uppercase tracking-widest">Read Publication</span>
-                </div>
-                <div className="absolute top-6 left-6 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-sm text-secondary text-[10px] font-bold uppercase tracking-widest">
-                    {category}
-                </div>
-            </Link>
-
-            <div className="flex flex-col flex-1">
-                <div className="flex items-center gap-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-4">
-                    <div className="flex items-center gap-1.5">
-                        <CalendarIcon className="w-4 h-4 text-primary" />
-                        {new Date(publishedAt).toLocaleDateString("en-GB", { day: '2-digit', month: 'short', year: 'numeric' })}
+        <div className="pt-32 pb-24 bg-gray-50 min-h-screen">
+            <div className="container-custom">
+                {/* Header */}
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-16">
+                    <div>
+                        <span className="text-ghana-red font-bold uppercase tracking-widest text-xs">Press Center</span>
+                        <h1 className="text-4xl md:text-5xl font-bold text-ghana-black mt-4 mb-4">News & Announcements</h1>
+                        <p className="text-gray-500 max-w-xl">Stay informed about government initiatives and regional developments.</p>
                     </div>
-                    <span className="w-1 h-1 rounded-full bg-gray-200"></span>
-                    <div className="flex items-center gap-1.5">
-                        <EyeIcon className="w-4 h-4 text-primary" />
-                        {views} Reads
+                    <div className="relative w-full md:w-80">
+                        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                        <input 
+                            type="text" 
+                            placeholder="Search news..."
+                            value={searchTerm}
+                            onChange={(e) => setSearchTerm(e.target.value)}
+                            className="w-full pl-12 pr-4 py-3 bg-white border border-gray-100 rounded-2xl shadow-sm focus:ring-2 focus:ring-ghana-green outline-none transition-all"
+                        />
                     </div>
                 </div>
 
-                <h3 className="text-2xl font-display text-secondary mb-6 group-hover:text-primary transition-colors leading-tight">
-                    <Link href={`/news/${slug}`}>{title}</Link>
-                </h3>
-
-                <p className="text-gray-500 text-sm leading-relaxed line-clamp-3 mb-8">
-                    {excerpt}
-                </p>
-
-                <div className="mt-auto pt-6 border-t border-gray-100 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">
-                            {author.charAt(0)}
+                {/* News Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    {loading ? (
+                        Array(6).fill(0).map((_, i) => (
+                            <div key={i} className="bg-white rounded-[40px] overflow-hidden animate-pulse border border-gray-100">
+                                <div className="aspect-video bg-gray-100"></div>
+                                <div className="p-8 space-y-4">
+                                    <div className="h-6 bg-gray-100 rounded w-3/4"></div>
+                                    <div className="h-4 bg-gray-100 rounded w-1/2"></div>
+                                </div>
+                            </div>
+                        ))
+                    ) : filteredNews.length === 0 ? (
+                        <div className="col-span-full text-center py-20 bg-white rounded-[40px] border border-gray-100">
+                            <Newspaper className="w-16 h-16 text-gray-100 mx-auto mb-4" />
+                            <p className="text-gray-400 font-bold">No news articles found at the moment.</p>
                         </div>
-                        <span className="text-xs font-bold text-secondary uppercase tracking-widest">{author}</span>
-                    </div>
-                    <button className="p-2 text-gray-400 hover:text-primary transition-colors">
-                        <ShareIcon className="w-5 h-5" />
-                    </button>
+                    ) : filteredNews.map((item) => (
+                        <Link 
+                            key={item.id} 
+                            href={`/news/${item.slug}`}
+                            className="group bg-white rounded-[40px] overflow-hidden border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 flex flex-col"
+                        >
+                            <div className="relative aspect-video overflow-hidden">
+                                {item.cover_image_url ? (
+                                    <Image src={item.cover_image_url} alt={item.title} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
+                                ) : (
+                                    <div className="w-full h-full bg-ghana-black flex items-center justify-center">
+                                        <Newspaper className="w-12 h-12 text-white/20" />
+                                    </div>
+                                )}
+                                <div className="absolute top-6 left-6">
+                                    <span className="bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest text-ghana-black">
+                                        {item.category}
+                                    </span>
+                                </div>
+                            </div>
+                            <div className="p-10 flex-1 flex flex-col">
+                                <div className="flex items-center gap-4 text-[10px] font-black uppercase tracking-widest text-gray-400 mb-4">
+                                    <div className="flex items-center gap-1">
+                                        <Calendar className="w-3 h-3 text-ghana-red" />
+                                        {new Date(item.published_at).toLocaleDateString()}
+                                    </div>
+                                    <div className="flex items-center gap-1">
+                                        <User className="w-3 h-3 text-ghana-green" />
+                                        {item.author}
+                                    </div>
+                                </div>
+                                <h3 className="text-2xl font-bold text-ghana-black mb-4 leading-tight group-hover:text-ghana-green transition-colors">
+                                    {item.title}
+                                </h3>
+                                <p className="text-gray-500 text-sm leading-relaxed line-clamp-3 mb-8">
+                                    {item.excerpt || 'Read the full story and stay updated with regional developments.'}
+                                </p>
+                                <div className="mt-auto flex items-center text-ghana-red font-bold text-xs uppercase tracking-[0.2em] group-hover:gap-4 transition-all">
+                                    Read Article <ArrowRight className="w-4 h-4 ml-2" />
+                                </div>
+                            </div>
+                        </Link>
+                    ))}
                 </div>
             </div>
-        </article>
+        </div>
     );
 }

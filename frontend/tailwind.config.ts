@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+    darkMode: ["class"],
     content: [
         "./pages/**/*.{js,ts,jsx,tsx,mdx}",
         "./components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,43 +10,59 @@ const config: Config = {
     theme: {
         extend: {
             colors: {
-                // Kente-inspired colors - Gold/Yellow (primary)
-                primary: {
-                    DEFAULT: '#F4A460', // Sandy brown gold
-                    light: '#FFD700',   // Bright gold
-                    dark: '#CD853F',     // Peru gold
-                },
-                // Kente-inspired colors - Green (secondary)
-                secondary: {
-                    DEFAULT: '#228B22',  // Forest green
-                    light: '#32CD32',    // Lime green
-                    dark: '#006400',     // Dark green
-                },
-                // Kente-inspired colors - Red (accent)
-                accent: {
-                    DEFAULT: '#DC143C',  // Crimson red
-                    light: '#FF6347',    // Tomato red
-                    dark: '#8B0000',     // Dark red
-                },
-                // Additional kente colors
-                kente: {
-                    gold: '#FFD700',
-                    red: '#DC143C',
-                    green: '#228B22',
-                    blue: '#0000CD',
+                // Ghana National Colors
+                ghana: {
+                    red: '#CE1126',
+                    gold: '#FCD116',
+                    green: '#006B3F',
                     black: '#000000',
-                    white: '#FFFFFF',
                 },
-                foreground: '#1A1A1A',
-                background: '#FFFFFF',
+                primary: {
+                    DEFAULT: '#006B3F', // Green as primary
+                    foreground: '#FFFFFF',
+                },
+                secondary: {
+                    DEFAULT: '#FCD116', // Gold as secondary
+                    foreground: '#000000',
+                },
+                accent: {
+                    DEFAULT: '#CE1126', // Red as accent
+                    foreground: '#FFFFFF',
+                },
+                background: 'hsl(var(--background))',
+                foreground: 'hsl(var(--foreground))',
+                card: {
+                    DEFAULT: 'hsl(var(--card))',
+                    foreground: 'hsl(var(--card-foreground))',
+                },
+                popover: {
+                    DEFAULT: 'hsl(var(--popover))',
+                    foreground: 'hsl(var(--popover-foreground))',
+                },
+                muted: {
+                    DEFAULT: 'hsl(var(--muted))',
+                    foreground: 'hsl(var(--muted-foreground))',
+                },
+                destructive: {
+                    DEFAULT: 'hsl(var(--destructive))',
+                    foreground: 'hsl(var(--destructive-foreground))',
+                },
+                border: 'hsl(var(--border))',
+                input: 'hsl(var(--input))',
+                ring: 'hsl(var(--ring))',
             },
             fontFamily: {
-                sans: ['Inter', 'sans-serif'],
-                display: ['Playfair Display', 'serif'],
+                sans: ['Inter', 'var(--font-inter)', 'sans-serif'],
+            },
+            borderRadius: {
+                lg: 'var(--radius)',
+                md: 'calc(var(--radius) - 2px)',
+                sm: 'calc(var(--radius) - 4px)',
             },
         },
     },
-    plugins: [],
+    plugins: [require("tailwindcss-animate")],
 };
 
 export default config;
+
